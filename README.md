@@ -11,13 +11,15 @@ Bu atölyede Ankaraofis Store için bir destek asistanı kuruyoruz. Önce bitmi�
 
 **[langflow.aiweekend.net](https://langflow.aiweekend.net) adresinde hesap oluştur ve giriş yap.** Bütün çalışma ortak Langflow sunucusunda yapılır; bilgisayarına kurulum yapman gerekmez.
 
-1. Aşağıdaki dört JSON dosyasını indir ve Langflow ana ekranındaki **Upload a flow** ile aç.
+1. Aşağıdaki dört JSON dosyasını indir. Proje listesinde, sol kenardaki **Projects** başlığının sağında bulunan **yukarı ok** simgesine tıkla: **Upload a flow**. Simge, `+` düğmesinin hemen solundadır.
 2. [Epson WF-4830 / WF-4820 kılavuzunu][wf] resmî adresinden indir.
 3. Langflow ayarlarında model anahtarını ekle; **Knowledge** sayfasında `ankaraofis_wf` bilgi tabanını oluştur.
 4. `01` akışındaki **PDF Kaynağı → PDF dosyaları** alanına kılavuzu yükle. Bilgi tabanını seçip indekslemeyi bir kez çalıştır.
 5. `02` akışında aynı bilgi tabanını ve cevap modelini seç; **Playground**’da ilk sorunu sor.
 
 **İlk soru:** “WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Baskıya devam edebilir miyim?”
+
+Boş akış düzenleyicisindeysen üstteki **Starter Project** yazısına tıklayarak proje listesine dön. JSON dosyasını açık Langflow penceresine sürükleyip bırakarak da içe aktarabilirsin. İlk yüklediğin dosya akışın `.json` dosyasıdır; PDF'yi daha sonra PDF Kaynağı kartına eklersin.
 
 Ankaraofis Store kurgusal bir mağaza; kılavuzlar üreticilerin gerçek yayımları. Slack örnekleri eğitim için hazırlanmış konuşmalardır.
 
@@ -121,6 +123,17 @@ Kaynak sürümleri ve resmî adresler [data/sources.json](data/sources.json) iç
 Ön araştırmadaki [metin ölçümleri](docs/source-measurements.json) **PyMuPDF** ile çıkarılmış metinlere aittir. Akışın PDF Kaynağı bileşeni sunucuda **pypdf** kullanır; metin, parça ve token sayıları farklı olabilir. Derste bileşenin o çalıştırmada gösterdiği değerleri kullanırız.
 
 Aşamalı atölye yaklaşımı için [AI-Weekend/LangFlow-Demos](https://github.com/AI-Weekend/LangFlow-Demos) referans alındı. Bu örneğin grafikleri ve anlatımı Ankaraofis Store için hazırlandı. Depodaki `scripts/` ve `requirements-*.txt` dosyaları geliştirme araçlarıdır; katılımcı akışının parçası değildir.
+
+## Sonraki oturum: Gmail ile MCP ve Tool Calling
+
+**Ajanına Eller Ver** oturumunda Ankaraofis Store'a gelen destek e-postasını buluyor, seçilen mesajı okuyor ve Gmail'e bir yanıt taslağı kaydediyoruz.
+
+- [Gmail MCP akışı](flows/gmail/04-gmail-mcp.json): Chat Input, Agent, MCP Tools ve Chat Output bağlantıları.
+- [Gmail bağlantısı ve uygulama adımları](docs/gmail-langflow.md): hesap bağlantısı, uzak MCP sunucusu, araç seçimi ve Playground deneyi.
+
+Bu örnek Composio'nun uzak Gmail MCP bağlantısını kullanır. Ders öncesinde test Gmail hesabı OAuth ile bağlanır ve oluşturulan gerçek MCP adresi Langflow'a eklenir. JSON dosyasındaki sunucu ve model alanları kendi hesabında seçilir. Atölye üç aracı kullanır: e-posta arama, mesaj okuma ve taslak oluşturma. Sunucu, gönderim aracını sunmayacak şekilde ayarlanır.
+
+`flows/gmail/04-gmail-mcp.json` kursun dördüncü oturumudur. Yukarıdaki RAG karşılaştırma dosyası `flows/04-tam-context.json` ayrı bir deneydir.
 
 [l6270]: https://download4.epson.biz/sec_pubs/l6270_series/useg/tr/manual.pdf
 [wf]: https://download4.epson.biz/sec_pubs/wf-4820_series/useg/tr/manual.pdf?CNW=&EXE=&LGW=&OSV=&VER=&pageid=&tab=

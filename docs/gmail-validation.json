@@ -1,0 +1,44 @@
+{
+  "validated_at_utc": "2026-11-28T04:37:42.647092+00:00",
+  "file": "flows/gmail/04-gmail-mcp.json",
+  "sha256": "34f6543796e2c0873e05bd9e0b988c6df2c31371506826567f5896ade7e3a76e",
+  "langflow_version": "1.13.3",
+  "environment": "Author local preparation runtime; not the shared hosted site",
+  "native_component_tool_mode_api_http": 200,
+  "graph_constructor": "Graph.from_payload passed",
+  "components": 4,
+  "notes": 1,
+  "typed_edges": 3,
+  "import_http": 201,
+  "readback_http": 200,
+  "persisted_graph_exact_match": true,
+  "secrets_and_session_ids_empty": true,
+  "mcp_server_and_headers_empty": true,
+  "agent_model_unselected": true,
+  "built_in_calculator_disabled": true,
+  "built_in_current_date_disabled": true,
+  "provider_setup": "Composio Gmail single-toolkit MCP, account-specific generated endpoint, exactly three allowed tools",
+  "required_remote_tools": [
+    "GMAIL_FETCH_EMAILS",
+    "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID",
+    "GMAIL_CREATE_EMAIL_DRAFT"
+  ],
+  "allowlist_note": "Allowed tools must be enforced in the remote provider config; JSON prompt is not server authorization",
+  "not_executed": [
+    "shared langflow.aiweekend.net browser run",
+    "Composio account/config creation",
+    "Google OAuth account connection",
+    "remote tools/list discovery",
+    "real Gmail message search or read",
+    "Gmail draft creation",
+    "LLM tool calling",
+    "screenshots"
+  ],
+  "sources": [
+    "https://docs.langflow.org/mcp-client",
+    "https://docs.composio.dev/docs/single-toolkit-mcp",
+    "https://docs.composio.dev/toolkits/gmail",
+    "https://docs.composio.dev/docs/tools-direct/authenticating-tools",
+    "https://composio.dev/content/ship-gmail-integration-in-minutes"
+  ]
+}
