@@ -1,0 +1,47 @@
+{
+  "checked_on": "2026-11-28",
+  "method": "PyMuPDF1.26.6 page.get_text() concatenated without separator; tiktoken0.14.0 cl100k_base; source text only.",
+  "status": "Measured source documents, no embedding/retrieval/model call.",
+  "sources": [
+    {
+      "id": "epson-l6270-tr",
+      "pages": 253,
+      "extracted_characters": 328720,
+      "tokens": {
+        "encoding": "cl100k_base",
+        "count": 135359,
+        "method": "Measured using tiktoken; count is extracted text only, without prompts, metadata, overlap, image tokens or chat history."
+      },
+      "instructional_tokens_cl100k_base": 135359
+    },
+    {
+      "id": "epson-wf-4820-tr",
+      "pages": 383,
+      "extracted_characters": 566973,
+      "tokens": {
+        "encoding": "cl100k_base",
+        "count": 232175,
+        "method": "Measured using tiktoken; count is extracted text only, without prompts, metadata, overlap, image tokens or chat history."
+      },
+      "instructional_tokens_cl100k_base": 232175
+    },
+    {
+      "id": "asus-rt-ax88u-tr",
+      "pages": 139,
+      "extracted_characters": 131789,
+      "tokens": {
+        "encoding": "cl100k_base",
+        "count": 47909,
+        "method": "Measured using tiktoken; count is extracted text only, without prompts, metadata, overlap, image tokens or chat history."
+      },
+      "instructional_tokens_cl100k_base": 38783
+    }
+  ],
+  "totals": {
+    "full_pdf_pages": 775,
+    "extracted_characters": 1027482,
+    "sum_document_tokens_cl100k_base": 415443,
+    "core_two_epson_tokens_cl100k_base": 367534,
+    "core_two_epson_pdf_pages": 636
+  }
+}

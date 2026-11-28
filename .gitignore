@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/generated/
+*.pdf
+*.download
+.langflow/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

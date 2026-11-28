@@ -1,0 +1,4 @@
+langflow-base==1.13.3
+lfx-openai==0.2.0
+langchain-openai==1.8.5
+tiktoken==0.14.0

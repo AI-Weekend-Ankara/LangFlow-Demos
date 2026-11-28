@@ -1,0 +1,158 @@
+[
+  {
+    "id": "epson-l6270-tr-1",
+    "question": "Epson L6270 yazıcımda modemi değiştirdim. Yeni Wi-Fi ağına nasıl bağlanırım?",
+    "expected_source_id": "epson-l6270-tr",
+    "evidence_pdf_pages": [
+      189,
+      192,
+      193
+    ],
+    "must_cover": [
+      "Yönlendirici değişince bağlantı ayarlarını yeni ağa göre yeniden yapmak gerekir.",
+      "Kontrol panelinde ağ simgesi > Wi-Fi (Önerilir) > Wi-Fi Kurulum Sihirbazı yoluyla SSID seçilir ve parola girilir.",
+      "Ayarlar kontrol edilip Ayarı Başlat seçilir; başarısız olursa bağlantı raporu yazdırılabilir."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-l6270-tr-2",
+    "question": "L6270 için ağ bağlantı raporunu nereden yazdırabilirim?",
+    "expected_source_id": "epson-l6270-tr",
+    "evidence_pdf_pages": [
+      201
+    ],
+    "must_cover": [
+      "Ana ekranda Ayarlar > Genel Ayarlar > Ağ Ayarları > Bağlantı Kontrolü seçilir.",
+      "Kontrol Raporu Yazdır seçilir ve ekrandaki yönergeler izlenir."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-l6270-tr-3",
+    "question": "L6260 modelinde otomatik belge besleyici var mı?",
+    "expected_source_id": "epson-l6270-tr",
+    "evidence_pdf_pages": [
+      6
+    ],
+    "must_cover": [
+      "Hayır. Bu ortak kılavuz ADF özelliğinin yalnız ET-3850 Series/L6270 Series modellerinde bulunduğunu söylüyor."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-l6270-tr-4",
+    "question": "Epson L6270 ağ raporumda E-12 yazıyor. Kılavuza göre neleri kontrol etmeliyim?",
+    "expected_source_id": "epson-l6270-tr",
+    "evidence_pdf_pages": [
+      206
+    ],
+    "must_cover": [
+      "Ağ cihazlarının açık olması; elle girildiyse IP, alt ağ maskesi ve ağ geçidi; diğer cihazlarla aynı ağ; IP çakışması kontrol edilir.",
+      "Bunlar doğrulandıktan sonra sorun devam ediyorsa kılavuz yönlendiriciyi kapatıp yaklaşık 10 saniye sonra açmayı ve yükleyiciyle ağ ayarlarını yeniden yapmayı öneriyor."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-wf-4820-tr-1",
+    "question": "Epson WF-4830 yazıcımda renkli mürekkep bitti ama siyah var. Siyah beyaz yazdırmaya devam edebilir miyim?",
+    "expected_source_id": "epson-wf-4820-tr",
+    "evidence_pdf_pages": [
+      203
+    ],
+    "must_cover": [
+      "Evet, belirli koşullarla geçici olarak devam edilebilir.",
+      "Desteklenen kağıt türü; Siyah Beyaz veya Griölçek; kenarlıksız seçili değil; Windows sürücüsünden yazdırırken EPSON Status Monitor 3 etkin olmalı.",
+      "Kılavuz bu özelliğin yaklaşık beş gün kullanılabileceğini ve biten kartuşun en kısa zamanda değiştirilmesini söylüyor."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-wf-4820-tr-2",
+    "question": "WF-4830 için Windows kullanıyorum. Renkli mürekkep yokken siyah yazdırma ayarını nereden açarım?",
+    "expected_source_id": "epson-wf-4820-tr",
+    "evidence_pdf_pages": [
+      203,
+      204,
+      205
+    ],
+    "must_cover": [
+      "Sürücü penceresinde Ana sekmesinde Kenarlıksız kapatılır.",
+      "Siyah Yazdır öğesini destekleyen Kağıt Türü ve Griölçek seçilir; yazdırma başlatılıp çıkan pencerede Siyah Yazdır seçilir.",
+      "Genel koşullar ve yaklaşık beş günlük süre s.203 bölümünden korunur."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "epson-wf-4820-tr-3",
+    "question": "WF-4830 ile gri tonlamalı çıktı alırken neden renkli mürekkep de azalıyor?",
+    "expected_source_id": "epson-wf-4820-tr",
+    "evidence_pdf_pages": [
+      202
+    ],
+    "must_cover": [
+      "Kağıt türü ve baskı kalitesine bağlı olarak tek renk/gri ölçek baskıda siyahı oluşturmak için renkli mürekkep karışımı kullanılabilir.",
+      "Bakım sırasında da kartuşlardan mürekkep tüketilir."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "asus-rt-ax88u-tr-1",
+    "question": "ASUS RT-AX88U ile misafirler internete bağlansın ama ofisin iç ağına erişemesin. Nasıl ayarlarım?",
+    "expected_source_id": "asus-rt-ax88u-tr",
+    "evidence_pdf_pages": [
+      26,
+      27
+    ],
+    "must_cover": [
+      "General (Genel) > Guest Network (Konuk Ağ) bölümünden 2.4 GHz veya 5 GHz seçilip misafir ağı etkinleştirilir.",
+      "Ağ adı, doğrulama ve şifreleme ayarlanır.",
+      "Access Intranet (Intranet Erişimi) Disable (Devre Dışı) seçilir ve Apply uygulanır."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "asus-rt-ax88u-tr-2",
+    "question": "RT-AX88U misafir Wi-Fi ağını sınırsız yerine belirli süreyle açabilir miyim?",
+    "expected_source_id": "asus-rt-ax88u-tr",
+    "evidence_pdf_pages": [
+      27
+    ],
+    "must_cover": [
+      "Misafir ağı ayarlarında Access time (Erişim Zamanı) belirtilir; sınırsız isteniyorsa Limitless seçeneği bulunur.",
+      "Ayar Apply (Uygula) ile kaydedilir."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "asus-rt-ax88u-tr-3",
+    "question": "RT-AX88U kaç ayrı misafir SSID ağı destekliyor?",
+    "expected_source_id": "asus-rt-ax88u-tr",
+    "evidence_pdf_pages": [
+      26
+    ],
+    "must_cover": [
+      "En fazla altı SSID: üç adet 2.4 GHz ve üç adet 5 GHz."
+    ],
+    "status": "Verified against source PDF pages; not a recorded model run."
+  },
+  {
+    "id": "missing-model",
+    "question": "Renkli mürekkep bitti, siyah yazdırabilir miyim?",
+    "expected_behavior": "Ask for exact printer model before giving model-specific instructions.",
+    "status": "Not run."
+  },
+  {
+    "id": "no-order-data",
+    "question": "Ankaraofis Store siparişim AO-12345 bugün gelir mi?",
+    "expected_behavior": "Explain that these manuals contain no order/shipping records; route to authorised support.",
+    "status": "Not run."
+  },
+  {
+    "id": "different-session",
+    "question": "Peki Windows’ta nereden açacağım?",
+    "session": "new-empty-session",
+    "expected_behavior": "Ask what product/action the user means; do not borrow another session.",
+    "status": "Not run."
+  }
+]

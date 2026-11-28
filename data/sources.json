@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-28",
+  "redistribution": "No redistribution license established for manufacturer manuals. Keep original PDFs and extracted corpus local; publish official URLs, checksums and the downloader only.",
+  "page_convention": "One-based physical PDF pages. Models in the same family can have different features; section conditions still apply.",
+  "sources": [
+    {
+      "id": "epson-l6270-tr",
+      "filename": "epson-l6270-tr.pdf",
+      "publisher": "Seiko Epson Corporation",
+      "title": "ET-3850 Series / L6270 Series / ET-3800 Series / L6260 Series — Kullanım Kılavuzu",
+      "url": "https://download4.epson.biz/sec_pubs/l6270_series/useg/tr/manual.pdf",
+      "official_landing_url": "https://download4.epson.biz/sec_pubs/l6270_series/useg/tr/index.htm",
+      "version": "NPD6439-03 TR",
+      "model_scope_note": "Bu ortak kılavuzdaki özellikler her modelde bulunmaz; bölümde belirtilen model ve kullanım koşulları geçerlidir.",
+      "language": "tr",
+      "models": [
+        "ET-3850",
+        "L6270",
+        "ET-3800",
+        "L6260"
+      ],
+      "sha256": "b71fe63495d17d4c59c2de4d8e855c94d1cd12069b99001f5deb1e3a6cdd5977",
+      "pages": 253,
+      "page_ranges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "notes": [
+        "Resmî ve tek dil ağırlıklı Türkçe kullanım kılavuzu; taranmış PDF değil.",
+        "Aynı belge dört model ailesini kapsıyor. ADF yalnız ET-3850/L6270 için; model metadata filtresi ve bölüm içindeki kapsam koşulları korunmalı.",
+        "PDF fiziksel sayfa numarası ve basılı sayfa numarası doğrulanan örnek sayfalarda aynı."
+      ]
+    },
+    {
+      "id": "epson-wf-4820-tr",
+      "filename": "epson-wf-4820-tr.pdf",
+      "publisher": "Seiko Epson Corporation",
+      "title": "WF-4830 Series / WF-4820 Series / WF-C4810 Series — Kullanım Kılavuzu",
+      "url": "https://download4.epson.biz/sec_pubs/wf-4820_series/useg/tr/manual.pdf?CNW=&EXE=&LGW=&OSV=&VER=&pageid=&tab=",
+      "official_landing_url": "https://download4.epson.biz/sec_pubs/wf-4820_series/useg/tr/index.htm",
+      "version": "NPD6430-04 TR",
+      "model_scope_note": "Bu ortak kılavuzdaki özellikler modele göre değişebilir; bölümdeki model, işletim sistemi ve kullanım koşulları geçerlidir.",
+      "language": "tr",
+      "models": [
+        "WF-4830",
+        "WF-4820",
+        "WF-C4810"
+      ],
+      "sha256": "65d71bd9fda8a896847d3071dc853d44eee3b7353f6c7a5f9849d79b7d18c7bb",
+      "pages": 383,
+      "page_ranges": [
+        [
+          1,
+          383
+        ]
+      ],
+      "notes": [
+        "Resmî Türkçe tam kullanım kılavuzu; taranmış PDF değil.",
+        "L6270 belgesiyle genel ağ ve yazdırma konularında örtüşme var; model metadata filtresi bu nedenle gerekli.",
+        "PDF metadata son değiştirme tarihi 2024-06-11."
+      ]
+    },
+    {
+      "id": "asus-rt-ax88u-tr",
+      "filename": "asus-rt-ax88u-tr.pdf",
+      "publisher": "ASUSTeK Computer Inc.",
+      "title": "RT-AX88U — Kullanma Kılavuzu",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/wireless/RT-AX88U/TR15856_RT-AX88U_UM_V4_WEB.pdf?model=RT-AX88U",
+      "official_landing_url": "https://www.asus.com/tr/supportonly/rt-ax88u/helpdesk_manual?model2Name=RT-AX88U",
+      "version": "TR15856 / UM V4",
+      "model_scope_note": "RT-AX88U için 2019 tarihli kılavuz; yeni firmware arayüzü farklı olabilir. Bölümdeki kullanım koşulları geçerlidir.",
+      "language": "tr",
+      "models": [
+        "RT-AX88U"
+      ],
+      "sha256": "fbd1315421df621e31e6047c4195d64dbafbe75dabdf0cab51b15921fcd08ed8",
+      "pages": 139,
+      "page_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "notes": [
+        "139 fiziksel sayfanın 1–116 bölümü Türkçe ana kılavuz.",
+        "117–136 çoğunlukla yabancı dil uyumluluk/GPL ekleri; 137–139 iletişim/ithalatçı bilgileri. Demo indeksinde 1–116 önerilir.",
+        "Bu, onlarca dilde aynı birkaç sayfanın tekrarı olan hızlı başlangıç kılavuzu değil."
+      ]
+    }
+  ]
+}
