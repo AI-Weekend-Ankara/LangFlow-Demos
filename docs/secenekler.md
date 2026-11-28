@@ -1,6 +1,6 @@
 # Örnek için üç yön
 
-Ürün kılavuzlarını indirip sayfalarını ve seçilebilir metnini kontrol ettik. Bu repo, aşağıdaki ilk seçeneği somut olarak denemek için hazırlanmıştır; mevcut sunumun tümünü bu yöne taşımak henüz yapılmadı.
+Ürün kılavuzlarının sayfaları ve seçilebilir metni kontrol edildi. Bu repo, aşağıdaki ilk seçeneği [langflow.aiweekend.net](https://langflow.aiweekend.net) üzerinde denemek için hazırlandı: hesap aç, JSON’ları içe aktar, resmî PDF’yi yükle ve çalıştır. Katılımcının bilgisayarına kurulum yapılmaz.
 
 ## A · Ankaraofis Store ürün desteği — önerilen
 
@@ -33,9 +33,9 @@ Bu kurgu “üretici ürünü anlatır, mağaza kendi sürecini anlatır, görü
 
 ## Sunumu nasıl dönüştüreceğiz?
 
-Tek TSX formatı, mevcut krem/siyah/turuncu tema ve 3D vektör etkileşimi korunur. Kurgusal iade süreleri etrafındaki ana hikâye, seçilen gerçek PDF sorularıyla değiştirilir. Kaynak kartları resmî bağlantı, sürüm, model ve sayfa gösterir. Context paneli hem tam metin ölçümünü hem gerçekten getirilen parçaları gösterecek şekilde düzenlenir.
+Tek TSX formatı, mevcut krem/siyah/turuncu tema ve 3D vektör etkileşimi korunur. Kurgusal iade süreleri etrafındaki ana hikâye gerçek PDF sorularıyla değiştirilir. Kaynak kartları resmî bağlantı, sürüm, model ve sayfa gösterir. Context paneli hem tam metin ölçümünü hem gerçekten getirilen parçaları gösterir. Uygulama bölümünde katılımcı doğrudan ortak sunucudaki **PDF Kaynağı** kartına dosyasını yükler; sayfalama ve parçalama sunucuda yapılır.
 
-Gerçek Langflow ekran görüntüsü alınabildiğinde numaralı oklar canvas üzerinde gösterilir. Bu hazırlık ortamında yerel Langflow tarayıcı erişimi engellendi; ekran görüntüsü üretildiği iddia edilmez. Mevcut doğrulama API üzerinden içe aktarma ve yerel bileşen kontrolleridir. API anahtarıyla uçtan uca koşumdan sonra gerçek sonuçlar ve ölçümler sunuma eklenir.
+Ortak sunucudaki gerçek Langflow ekran görüntülerine numaralı oklar eklenir. Henüz alınmamış görüntüler yerine çizim kullanılırsa “akış şeması” etiketi bulunur. Gerçek yanıtlar ve ölçümler sunucudaki koşumdan sonra sunuma taşınır; gerçekleştirilen kontroller [doğrulama notunda](langflow-dogrulama.md) yer alır.
 
 [guide]: https://ticaret.gov.tr/data/633bf51813b876b344b0fdac/Esnaf%20ve%20Sanatkarlar%20%C3%96zelinde%20E-Ticaret%20K%C4%B1lavuzu.pdf
 [report]: https://ticaret.gov.tr/data/6a02f2c7269de183c0b98bc4/T%C3%BCrkiye%27de%20E-Ticaretin%20G%C3%B6r%C3%BCn%C3%BCm%C3%BC%20Raporu%202025.pdf

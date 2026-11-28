@@ -6,7 +6,7 @@ from lfx.schema.message import Message
 
 class AnkaraContextMeter(Component):
     display_name = "Context Penceresi"
-    description = "Modele giden kaynak metnini aynen korur; token sayısını ve okunabilir önizlemeyi gösterir."
+    description = "Kaynak metnini aynen korur; karakter sayısını, hazırsa token sayısını ve önizlemeyi gösterir."
     icon = "scan-text"
     name = "AnkaraContextMeter"
 
@@ -33,10 +33,24 @@ class AnkaraContextMeter(Component):
         return Message(text=self._text())
 
     def build_inspection(self) -> Message:
-        import tiktoken
-
         text = self._text()
-        count = len(tiktoken.get_encoding("cl100k_base").encode(text, disallowed_special=()))
+        try:
+            # Use only an encoding already loaded by the server. get_encoding()
+            # can download tokenizer data on a cold start without a timeout;
+            # this optional measurement must never start that network request.
+            from tiktoken.registry import ENCODINGS
+
+            encoding = ENCODINGS.get("cl100k_base")
+            if encoding is None:
+                raise LookupError("Tokenizer is not loaded in this server process")
+            count = len(encoding.encode(text, disallowed_special=()))
+            measurement = f"{count:,} token · {len(text):,} karakter"
+            counting_note = "Sayım: cl100k_base. "
+        except (ImportError, LookupError, OSError, ValueError):
+            # Optional inspection must not make the answer flow depend on a
+            # participant installing packages or a tokenizer-cache download.
+            measurement = f"{len(text):,} karakter · token sayımı kullanılamadı"
+            counting_note = "Token kullanımını model çalıştıktan sonra Traces ekranından kontrol edin. "
         limit = max(0, int(self.preview_characters))
         preview = text[:limit] if limit else text
         omitted = len(text) - len(preview)
@@ -46,8 +60,8 @@ class AnkaraContextMeter(Component):
         )
         report = (
             f"## {self.label}\n\n"
-            f"**Kaynak metni:** {count:,} token · {len(text):,} karakter\n\n"
-            "Sayım: cl100k_base. Bu yalnızca kaynak metnidir; sistem talimatı, soru, sohbet geçmişi "
+            f"**Kaynak metni:** {measurement}\n\n"
+            f"{counting_note}Bu yalnızca kaynak metnidir; sistem talimatı, soru, sohbet geçmişi "
             "ve cevap dahil değildir. Gerçek modelin tokenizer'ı ve faturası farklı olabilir.\n\n"
             "### Modele verilen kaynak metni\n\n"
             f"{preview or '(İlgili kaynak bulunamadı.)'}{truncation}"

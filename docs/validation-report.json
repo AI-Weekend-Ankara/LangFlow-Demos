@@ -1,70 +1,94 @@
 {
-  "validated_at_utc": "2026-11-27T22:29:32.997548+00:00",
+  "validated_at_utc": "2026-11-28T03:56:10.360343+00:00",
+  "participant_site": "https://langflow.aiweekend.net",
+  "validation_environment": "Author-owned local Langflow API; not a participant installation prerequisite",
+  "shared_site_tested": false,
   "langflow_version": "1.13.3",
+  "lfx_version": "1.13.3",
   "python_version": "3.12.14",
-  "custom_component_api_build_http": 200,
+  "pypdf_version": "6.21.4",
+  "pdf_dependency": "pypdf is already required by lfx; no package added for the PDF component",
+  "custom_components": {
+    "pdf_source.py": {
+      "custom_component_api_build_http": 200,
+      "sha256": "c5b39d516279ce3e9e983123abad597678bae9ddeea3afeb02626438c5743a6e"
+    },
+    "context_meter.py": {
+      "custom_component_api_build_http": 200,
+      "sha256": "fa3c910f03dcb030c236f879a5e42d971ae97295f33348572e0e360937f114eb"
+    }
+  },
   "flows": [
     {
       "file": "flows/01-indeks.json",
-      "sha256": "410ec7d3a84b0d604f8e33a5bde82b3a7135c28356091c6c97af6fc9ed95171a",
-      "components": 3,
+      "sha256": "ff9ba0a5a7538ccdded213c4a91c0b3a4c8f38080a9398b8a5bd147afa4001e0",
+      "components": 4,
       "notes": 1,
-      "typed_edges": 2,
+      "typed_edges": 3,
       "graph_constructor": "passed",
-      "initial_import_http": 201,
-      "update_http": 200,
+      "final_import_http": 201,
       "persisted_readback_http": 200,
       "persisted_graph_exact_match": true,
-      "secret_fields_empty": true
+      "secret_fields_empty": true,
+      "uploaded_file_paths_empty": true,
+      "embedded_component_code_matches_source": true
     },
     {
       "file": "flows/02-rag.json",
-      "sha256": "b2e32ba12abd49145c51321e03976e4a76d03cdd2fbf6601fd5b976416b3f3bf",
+      "sha256": "366ad1274810e094501304712e613ea2cd97f480b03e66f0385be58dc94d67a3",
       "components": 8,
       "notes": 1,
       "typed_edges": 8,
       "graph_constructor": "passed",
-      "initial_import_http": 201,
-      "update_http": 200,
+      "final_import_http": 201,
       "persisted_readback_http": 200,
       "persisted_graph_exact_match": true,
-      "secret_fields_empty": true
+      "secret_fields_empty": true,
+      "uploaded_file_paths_empty": true,
+      "embedded_component_code_matches_source": true
     },
     {
       "file": "flows/03-hafiza.json",
-      "sha256": "28ec83e2c88d5456e9f794b64565181ea73c21c1b8f286d3b3a2a920ef9f2d7b",
+      "sha256": "602baf9443baa37c0d58830555d2bfff818c8acc8cf9906e5cc4accaff7b68a1",
       "components": 11,
       "notes": 1,
       "typed_edges": 12,
       "graph_constructor": "passed",
-      "initial_import_http": 201,
-      "update_http": 200,
+      "final_import_http": 201,
       "persisted_readback_http": 200,
       "persisted_graph_exact_match": true,
-      "secret_fields_empty": true
+      "secret_fields_empty": true,
+      "uploaded_file_paths_empty": true,
+      "embedded_component_code_matches_source": true
     },
     {
       "file": "flows/04-tam-context.json",
-      "sha256": "0a0b6338599e2ee43f2db9b093124ab63f6297494054eab806db566b54cb7e90",
+      "sha256": "e5e48babad1f41b8ecc4438835a31ee1a9f56a76ae71ccd8d761195c1ad10b88",
       "components": 7,
       "notes": 1,
       "typed_edges": 6,
       "graph_constructor": "passed",
-      "initial_import_http": 201,
-      "update_http": 200,
+      "final_import_http": 201,
       "persisted_readback_http": 200,
       "persisted_graph_exact_match": true,
-      "secret_fields_empty": true
+      "secret_fields_empty": true,
+      "uploaded_file_paths_empty": true,
+      "embedded_component_code_matches_source": true
     }
   ],
-  "native_read_file_partial_run": {
+  "native_pdf_upload": {
+    "http": 201,
+    "file": "epson-wf-4820-tr.pdf",
+    "bytes": 7832589
+  },
+  "native_pdf_partial_run": {
     "http": 200,
-    "stop_component_id": "File-csv",
+    "stop_component_id": "AnkaraPDFSource-index",
     "valid": true,
-    "file": "chunks-epson-wf-4820-tr.csv",
-    "rows": 458,
+    "source_id": "epson-wf-4820-tr",
+    "selected_nonempty_pages": 383,
+    "rows": 463,
     "columns": [
-      "id",
       "text",
       "source_id",
       "source_title",
@@ -73,24 +97,90 @@
       "source_sha256",
       "model",
       "pdf_page",
-      "language"
-    ]
+      "language",
+      "id"
+    ],
+    "chunk_body_characters": 2000,
+    "overlap_characters": 240,
+    "embedding_or_indexing_executed": false
+  },
+  "full_pdf_partial_run": {
+    "http": 200,
+    "stop_component_id": "AnkaraContextMeter-full-context",
+    "valid_vertices": [
+      "AnkaraPDFSource-full",
+      "AnkaraContextMeter-full-context"
+    ],
+    "same_uploaded_pdf_and_page_scope_as_index": true,
+    "characters": 739100,
+    "source_tokens": 300537,
+    "encoding": "cl100k_base",
+    "tokenizer_state": "Encoding already loaded in validation server process; component did not initialize or download it",
+    "scope": "source text with page headers only; not full request or billed model tokens",
+    "llm_executed": false
   },
   "component_checks": {
-    "full_text_characters": 750589,
-    "context_passthrough": true,
-    "inspection_only_truncation": true,
+    "scope": "Direct component methods with local author fixtures; native file access separately validated through the API.",
+    "sources": [
+      {
+        "source_id": "epson-l6270-tr",
+        "sha256_matches_manifest": true,
+        "pdf_pages": 253,
+        "selected_page_ranges": [
+          [
+            1,
+            253
+          ]
+        ],
+        "selected_nonempty_pages": 253,
+        "chunks": 285,
+        "full_context_characters": 434041,
+        "each_selected_page_once": true
+      },
+      {
+        "source_id": "epson-wf-4820-tr",
+        "sha256_matches_manifest": true,
+        "pdf_pages": 383,
+        "selected_page_ranges": [
+          [
+            1,
+            383
+          ]
+        ],
+        "selected_nonempty_pages": 383,
+        "chunks": 463,
+        "full_context_characters": 739100,
+        "each_selected_page_once": true,
+        "source_tokens_cl100k_base": 300537,
+        "context_exact_passthrough": true,
+        "only_inspection_preview_shortened": true,
+        "tokenizer_unavailable_character_fallback": true,
+        "token_metric_uses_preloaded_encoding_only": true
+      },
+      {
+        "source_id": "asus-rt-ax88u-tr",
+        "sha256_matches_manifest": true,
+        "pdf_pages": 139,
+        "selected_page_ranges": [
+          [
+            1,
+            116
+          ]
+        ],
+        "selected_nonempty_pages": 116,
+        "chunks": 119,
+        "full_context_characters": 142638,
+        "each_selected_page_once": true
+      }
+    ],
     "native_metadata_conversion": true,
     "native_parser_source_prefix_preserved": true,
     "tested_sample_rows": 3
   },
-  "full_wf_context_measurement": {
-    "encoding": "cl100k_base",
-    "source_tokens": 306475,
-    "characters": 750589,
-    "scope": "source text only, not full request or billed model tokens"
-  },
+  "file_access": "BaseFileComponent native file picker and namespace validation plus read_file_bytes with component_file_access_scopes confinement; no URL fetch",
+  "observed_parser_warning": "Optional fontTools unavailable for some embedded Type1 fonts; all selected pages yielded text, but special symbols/layout completeness is not proven",
   "not_executed": [
+    "shared langflow.aiweekend.net account/session test",
     "embedding API call",
     "vector indexing",
     "semantic retrieval query",
@@ -101,11 +191,13 @@
     "Langflow screenshots"
   ],
   "requires_user_configuration": [
-    "select uploaded CSV in flow01",
-    "create/select Knowledge Base with OpenAI text-embedding-3-small",
-    "select same Knowledge Base in flows02and03",
-    "configure provider API credential in Langflow settings",
-    "select language model(s) in flows02,03,04",
-    "select matching full_context text in flow04"
-  ]
+    "sign in to hosted Langflow and import JSON files",
+    "upload official WF PDF in flow01",
+    "create/select Knowledge Base with OpenAI text-embedding-3-small and SQLite",
+    "select same Knowledge Base in flows02 and03",
+    "configure provider credential in Langflow settings",
+    "select language models in flows02,03,04",
+    "upload same PDF with same scope in flow04"
+  ],
+  "previous_csv_report": "docs/history/validation-report-csv-2026-11-27.json"
 }

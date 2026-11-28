@@ -5,156 +5,122 @@
 
 Müşterinin sorusu tek cümle. Cevabı ise yüzlerce sayfalık ürün kılavuzlarının bir yerinde.
 
-Bu atölyede Ankaraofis Store için bir destek asistanı kuruyoruz. Önce bitmiş deneyimi gösterip sonra geri sarıyoruz: PDF nasıl okunuyor, anlamı bozmadan nasıl parçalanıyor, ilgili metin nasıl bulunuyor ve “Peki Windows’ta?” sorusu önceki konuşmaya nasıl bağlanıyor?
+Bu atölyede Ankaraofis Store için bir destek asistanı kuruyoruz. Önce bitmiş deneyimi gösterip sonra geri sarıyoruz: PDF nasıl parçalanıyor, ilgili metin nasıl bulunuyor ve “Peki Windows’ta?” sorusu önceki konuşmaya nasıl bağlanıyor?
 
-Ankaraofis Store kurgusal bir mağaza; kılavuzlar üreticilerin gerçek yayımları. Slack konuşmaları eğitim için hazırlanmış örnekler. Bu repo bir Slack botu veya canlı sipariş sistemi kurmaz.
+## Başlangıç: yalnızca tarayıcı
 
-## Hızlı yol
+**[langflow.aiweekend.net](https://langflow.aiweekend.net) adresinde hesap oluştur ve giriş yap.** Bütün çalışma ortak Langflow sunucusunda yapılır; bilgisayarına kurulum yapman gerekmez.
 
-1. PDF’leri hazırlayın: aşağıdaki betik resmî adreslerden indirir, sürümünü doğrular, sayfa bilgisini koruyan bir CSV oluşturur.
-2. `flows/` altındaki dört JSON’u **Langflow 1.13.3** içine yükleyin.
-3. İlk denemede tek ürün ailesiyle başlayın: WF-4830 / WF-4820. İlgili CSV’yi seçin, Knowledge Base’i oluşturup bir kez doldurun.
-4. RAG akışında ilk soruyu sorun, cevaptan önce getirilen parçaları açın.
-5. Hafıza akışında aynı oturumda kısa bir takip sorusu sorun; yeni oturumda tekrar deneyin.
+1. Aşağıdaki dört JSON dosyasını indir ve Langflow ana ekranındaki **Upload a flow** ile aç.
+2. [Epson WF-4830 / WF-4820 kılavuzunu][wf] resmî adresinden indir.
+3. Langflow ayarlarında model anahtarını ekle; **Knowledge** sayfasında `ankaraofis_wf` bilgi tabanını oluştur.
+4. `01` akışındaki **PDF Kaynağı → PDF dosyaları** alanına kılavuzu yükle. Bilgi tabanını seçip indekslemeyi bir kez çalıştır.
+5. `02` akışında aynı bilgi tabanını ve cevap modelini seç; **Playground**’da ilk sorunu sor.
 
-Akışların import ve bileşen doğrulama durumları `docs/validation-report.json` içinde kayıtlıdır. API anahtarları, yüklenmiş dosya yolları ve Knowledge Base kimlikleri başka kurulumlara taşınmadığından içe aktardıktan sonra seçilir. Gerçek embedding/LLM çağrısı yapılmadan bu paketi “canlı demo test edildi” diye değerlendirmeyin.
+**İlk soru:** “WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Baskıya devam edebilir miyim?”
 
-## Kullanacağımız PDF’ler
+Ankaraofis Store kurgusal bir mağaza; kılavuzlar üreticilerin gerçek yayımları. Slack örnekleri eğitim için hazırlanmış konuşmalardır.
 
-| Belge | PDF sayfası | İndekse alınan kapsam | Örnek soru |
+## İndireceğin dört akış
+
+Dosya sayfasındaki **Download raw file** düğmesiyle JSON’u indir; ardından Langflow’a yükle.
+
+| Akış | Ne gösterir? | Kullanacağın dosya |
+|---|---|---|
+| [01-indeks.json](flows/01-indeks.json) | PDF → sayfa bilgili parçalar → bilgi tabanı | WF kılavuzu PDF’si |
+| [02-rag.json](flows/02-rag.json) | Soru → ilgili parçalar → görünen context → cevap | Yeni dosya yüklenmez; `01` bilgi tabanı kullanılır |
+| [03-hafiza.json](flows/03-hafiza.json) | Son konuşma → açık arama sorusu → RAG | Aynı bilgi tabanı |
+| [04-tam-context.json](flows/04-tam-context.json) | Aynı PDF’nin tüm kaynak metni → aynı cevap modeli | `01` içindeki PDF’nin aynısı |
+
+Akışlar Langflow **1.13.3** için hazırlanmıştır. Tuvaldeki Türkçe notlar her adımın amacını anlatır. İçe aktarma sonrasında dosyalar, bilgi tabanı ve model seçimleri kendi hesabında yapılır.
+
+## 1. Model anahtarını ekle
+
+Eğitmenin paylaştığı sağlayıcı anahtarlarını Langflow ayarlarında kullan:
+
+- **Settings → Global Variables** altında `OPENAI_API_KEY` adında, **Credential** türünde değişken ekle.
+- **Settings → Model Providers → OpenAI** bölümünde anahtarı seç ve **Embedding Models** altında `text-embedding-3-small` modelini etkinleştir.
+- Cevap modeli için eğitimde kullanılan sağlayıcıyı seç. Örneğin xAI kullanılacaksa onun anahtarı `XAI_API_KEY` adlı Credential olarak eklenir.
+
+Her **Language Model** kartında model seçicisini kullan. `03-hafiza` içinde hem **C · Arama cümlesi** hem de **6 · Kaynaklı cevap üret** kartı ayrı ayrı seçilmelidir. Tam context karşılaştırmasında `02` ve `04` aynı cevap modelini kullanır.
+
+## 2. PDF’yi bilgi tabanına ekle
+
+1. Sol menüden **Knowledge → Add Knowledge** aç.
+2. Adını `ankaraofis_wf` yap. Embedding modeli olarak **OpenAI / text-embedding-3-small**, depolama olarak **SQLite** seç.
+3. `01-indeks` akışına dön. **PDF Kaynağı → PDF dosyaları** alanına indirdiğin WF PDF’sini yükle.
+4. **Knowledge** kartında oluşturduğun `ankaraofis_wf` tabanını seç. Sütun ayarlarında `text` vektörlenecek içerik, `id` tanımlayıcıdır; kaynak ve sayfa alanları korunur.
+5. İndeksleme kartını bir kez çalıştır. Sonra PDF Kaynağı kartının **Parçalar → indeks** çıktısını aç: her satırda metin, model ve PDF sayfası görünür.
+
+**PDF Kaynağı ne yapıyor?** Belgeyi sunucuda okur, sayfa sınırlarını koruyarak parçalara ayırır ve kaynak başlıklarını ekler. Kaynak/model/sürüm dosyanın doğrulama değeriyle otomatik belirlenir. **Belge özeti** çıktısı hangi PDF’nin ve hangi kapsamın işlendiğini gösterir. Katılımcı CSV veya TXT hazırlamaz; bileşen akış JSON’unun içinde hazır gelir.
+
+Başlangıç ayarları parça başına en fazla **2.000 karakter**, **240 karakter örtüşme**. Bunlar atölyede değiştirebileceğimiz ayarlar. Knowledge kartındaki **Chunk Size** ise embedding toplu işlem büyüklüğüdür; bu iki ayar farklı iş yapar.
+
+Her müşteri sorusunda yeniden indeksleme yapman gerekmez. Kaynak PDF değiştiğinde bu adıma dönersin. “Kaynak sürümü değişti” hatası alırsan eğitmene haber ver; yeni belge ve sayfa hedefleri kontrol edilmelidir.
+
+## 3. Sor, sonra cevabın kaynağını aç
+
+`02-rag` akışında Knowledge kartına `ankaraofis_wf` seç, cevap modelini ayarla ve Playground’ı aç.
+
+> WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Baskıya devam edebilir miyim?
+
+Cevap geldikten sonra şu sırayla incele:
+
+1. **Knowledge çıktısı:** Hangi parçalar bulundu, hangi modele ve sayfaya ait?
+2. **Context Penceresi → Ölçüm:** Modele tam olarak hangi kaynak metni gitti?
+3. **Cevap:** Kaynak sayfası var mı, koşullar korunmuş mu?
+
+Benzerlik skoru doğruluk yüzdesi değildir. Doğru cevabı değerlendirirken metni ve kaynak sayfasını birlikte kontrol ederiz.
+
+## 4. “Peki Windows’ta?” diye devam et
+
+`03-hafiza` akışında aynı bilgi tabanını ve iki model kartını seç. İlk soruyu bu akışın Playground’ında yeniden sor; ardından **aynı oturumda** devam et:
+
+> Windows’ta nereden ayarlıyorum?
+
+Akış son altı mesajdan yararlanarak kısa soruyu açık bir arama cümlesine dönüştürür, ardından ilgili belge parçalarını yeniden arar. Yeni bir oturum açıp yalnız bu kısa soruyu sorunca eksik cihaz/işlem bilgisini istemesini bekleriz.
+
+Slack anlatımında her thread ayrı oturuma eşlenir. Kılavuzlar ürün bilgisidir; konuşma geçmişi müşterinin ne söylediğini taşır. Bu örnekte sabit bir ortak session ID kullanılmaz.
+
+## 5. Tam PDF ile RAG’i karşılaştır
+
+`04-tam-context` akışında **PDF Kaynağı** kartına `01` içindeki PDF’nin aynısını yükle. Bu kez **Tam metin → context** çıkışı bütün seçili kaynak metnini cevap promptuna taşır.
+
+Önce **Context Penceresi → Ölçüm** çıktısını aç. Sonra `02` içindeki gerçek retrieval context’iyle karşılaştır. Soru, kaynak kapsamı ve cevap modeli aynı kalsın.
+
+- Kaynak metninin karakter sayısı, sunucuda tokenizer zaten hazırsa token sayısı da **Context Penceresi** içinde görünür.
+- Gerçek model kullanımını ve süreyi **Traces** üzerinden incele.
+- İlk indeksleme maliyetini soru başına maliyetten ayrı tut.
+- Tam metin model sınırını aşarsa bunu sonuç olarak göster; metni sessizce kısaltma.
+
+Ekrandaki uzun önizleme kısalabilir; modele giden kaynak metni aynen korunur. Sayım `cl100k_base` ile kaynak metni içindir; sistem talimatı, soru, geçmiş ve sağlayıcının faturaladığı toplam girdi bundan farklı olabilir.
+
+Sunucuda tokenizer henüz hazır değilse kart ek indirme başlatmaz; tahmin üretmeden karakter sayısını gösterir. Gerçek model kullanımını Traces’ten okursun.
+
+## Diğer kılavuzlarla dene
+
+İlk demo için yalnız WF PDF’si yeterli. Sonra aşağıdaki kaynaklardan birini **PDF Kaynağı** kartına yükleyebilirsin:
+
+| Resmî PDF | Fiziksel sayfa | İşlenen kapsam | Örnek soru |
 |---|---:|---|---|
-| [Epson L6270 / ET-3850 / L6260 / ET-3800][l6270] | 253 | 1–253 | “Modemi değiştirdim, yazıcı bağlanmıyor.” |
 | [Epson WF-4830 / WF-4820 / WF-C4810][wf] | 383 | 1–383 | “Renkli mürekkep bitti; siyah baskıya devam edebilir miyim?” |
+| [Epson L6270 / ET-3850 / L6260 / ET-3800][l6270] | 253 | 1–253 | “Modemi değiştirdim, yazıcı bağlanmıyor.” |
 | [ASUS RT-AX88U][asus] | 139 | Türkçe ana bölüm, 1–116 | “Misafir Wi-Fi ağı ofisin iç ağına erişmesin.” |
 
-Üç PDF toplam **775 fiziksel sayfa**. Seçili kapsam **752 sayfa**; ASUS’un diğer dil ve lisans ekleri indeks kapsamına dahil edilmez. Yalnız iki Epson belgesiyle başlamak isterseniz **636 sayfa** yeterli.
+Üç PDF toplam **775 fiziksel sayfa**, seçili kapsam **752 sayfa**. Her ürün ailesi için ayrı bilgi tabanı oluşturmak başlangıcı kolaylaştırır: örneğin `ankaraofis_l6270`. L6270 demosuna geçerken bu tabanı seçip yeni sohbet aç. Bu sürümde sorudan otomatik ürün seçen bir yönlendirme yoktur.
 
-Kaynakların sürümleri, modelleri, resmî adresleri, sayfa aralıkları ve SHA-256 değerleri [data/sources.json](data/sources.json) içinde. Ortak bir kılavuzdaki her özellik bütün modellere ait olmayabilir; örneğin model ailesi etiketi tek başına bir özelliğin o cihazda bulunduğunu kanıtlamaz.
+Kaynak sürümleri ve resmî adresler [data/sources.json](data/sources.json) içinde. Ortak bir kılavuzdaki her özellik bütün modellere ait olmayabilir; cevaptaki model koşullarını kontrol et.
 
-PDF’ler, çıkarılan metinler ve oluşturulan indeks bu repoya eklenmez. Hazırlama betiği bunları sizin yerel çalışma klasörünüzde oluşturur. Repoda özgün eğitim kodu, kaynak bağlantıları ve kısa değerlendirme hedefleri bulunur.
+## Sahnede kullanacağımız notlar
 
-## 1. Belgeleri hazırlama
+- [Demo konuşma metni](docs/demo-senaryosu.md): ilk soru, takip soruları ve Slack örnekleri.
+- [60 dakikalık sunum planı](docs/sunum-plani.md): tek TSX sunum için önerilen akış.
+- [Kontrol soruları](tests/questions.json): kaynak sayfalarından doğrulanmış hedefler.
+- [Doğrulama durumu](docs/langflow-dogrulama.md): gerçekleştirilen teknik kontroller ve canlı koşum kapsamı.
 
-Python 3.12 ile doğrulandı. Terminali bu repo klasöründe açın:
+Ön araştırmadaki [metin ölçümleri](docs/source-measurements.json) **PyMuPDF** ile çıkarılmış metinlere aittir. Akışın PDF Kaynağı bileşeni sunucuda **pypdf** kullanır; metin, parça ve token sayıları farklı olabilir. Derste bileşenin o çalıştırmada gösterdiği değerleri kullanırız.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-corpus.txt
-python scripts/prepare_corpus.py
-```
-
-Windows PowerShell’de etkinleştirme satırı `.venv\Scripts\Activate.ps1` olur; diğer `python` komutları aynıdır.
-
-Betik şu dosyaları üretir:
-
-- `data/raw/`: doğrulanan kaynak PDF’ler.
-- `data/generated/chunks.csv`: tüm seçili kaynaklardan, sayfa sınırını aşmayan parçalar.
-- `data/generated/chunks-<source_id>.csv`: tek ürün ailesiyle çalışmak için ayrı dosyalar.
-- `data/generated/full_context.txt`: aynı seçili kapsamın tamamı; kaynak ve sayfa başlıklarıyla.
-- `data/generated/full_context-<source_id>.txt`: tek ürün ailesinin CSV dosyasıyla eşlenik tam metin.
-- `data/generated/metrics.json`: gerçek sayfa, parça ve metin token ölçümleri.
-
-İlk demo için yalnız WF ailesini hazırlamak da mümkün:
-
-```bash
-python scripts/prepare_corpus.py --sources epson-wf-4820-tr
-```
-
-Bu seçenekle tam metin ve RAG aynı kılavuz üzerinden karşılaştırılır. Kaynak kümesini değiştirdiğinizde yeni bir Knowledge Base seçin veya içeriğini kontrollü olarak yenileyin; eski ve yeni kapsamı fark etmeden birleştirmeyin.
-
-**Parçalama:** en fazla 2.000 karakter, 240 karakter örtüşme; mümkün olduğunda satır veya paragraf sınırı. Sayfalar birbirine karıştırılmaz. Her parça kaynak başlığı, model ailesi, PDF sayfası ve resmî bağlantıyla gelir. Bu ayarlar evrensel doğrular değil, atölyede değiştireceğimiz başlangıç değerleridir.
-
-**Kaynak güncellenirse:** hash eşleşmediğinde betik durur. Yeni PDF’yi inceleyip sayfa hedeflerini doğruladıktan sonra manifesti ve indeksi güncelleyin. Böylece aynı dosya adıyla farklı bir kılavuzun sessizce kullanılmasını önleriz.
-
-## 2. Langflow’u açma
-
-Etkinliğin hazır Langflow ortamı varsa orada **1.13.3** sürümünü kullanın. Kendi bilgisayarında kuracak eğitmen için minimal kurulum ve giriş adımları [Langflow kurulum belgesinde](https://docs.langflow.org/get-started-installation) açıklanır.
-
-Bu repo için doğrulanan Python paketleri:
-
-```bash
-python -m pip install -r requirements-langflow.txt
-```
-
-Langflow’u resmî kurulum belgesindeki kullanıcı/parola ayarlarıyla başlatın; ortak sunucuda her katılımcının ayrı hesabı olsun. Model anahtarları Langflow’un Credential/Provider ayarlarında tutulur. Akış dosyalarının içine anahtar yazılmaz.
-
-## 3. Akışları içe aktarma
-
-JSON dosyalarını Langflow ana ekranındaki akış yükleme işlemiyle açın. Tuvaldeki Türkçe notları soldan sağa izleyin.
-
-| Akış | Ne gösterir? | Ne zaman çalışır? |
-|---|---|---|
-| [01-indeks.json](flows/01-indeks.json) | Sayfa bilgili CSV → Knowledge Base | Kaynak hazırlanırken veya güncellenirken |
-| [02-rag.json](flows/02-rag.json) | Soru → arama → görünen context → cevap | Her yeni soru |
-| [03-hafiza.json](flows/03-hafiza.json) | Aynı oturum geçmişi → açık arama sorusu → RAG | Takip soruları |
-| [04-tam-context.json](flows/04-tam-context.json) | Aynı kapsamın tüm metni → aynı cevap üretimi | Ölçümlü karşılaştırma |
-
-**Knowledge Base hazırlığı:** Langflow’da Knowledge bölümünden bir bilgi tabanı oluşturun; embedding sağlayıcısını ve modelini seçin. Referans atölyeyle uyumlu başlangıç `text-embedding-3-small`. İndeks oluştururken ve ararken aynı embedding yapılandırmasını kullanın. CSV’de `text` alanını vektörleştirin, `id` alanını tanımlayıcı seçin; sayfa ve kaynak sütunlarını koruyun. Langflow 1.13’te Knowledge Base düğümündeki `Chunk Size`, embedding toplu işlem büyüklüğüdür; metnin 2.000 karakterlik parçalara ayrılması bu repodaki hazırlama adımında yapılır. [Bileşen açıklaması](https://docs.langflow.org/knowledge-base).
-
-İçe aktarma sonrasında Read File düğümünde dosyayı tekrar seçin; Knowledge düğümlerinde aynı bilgi tabanını seçin. Her **Language Model** düğümünde model seçicisinden sağlayıcı ve model seçin. `03-hafiza` içinde **C · Arama cümlesi** ve **6 · Kaynaklı cevap üret** ayrı ayrı yapılandırılır. Sadece görünür model adı metnini değiştirmek seçiciyi yapılandırmış olmak değildir. Karşılaştırmanın iki tarafında aynı cevap modelini kullanın.
-
-**İlk tur:** `ankaraofis_wf` adında ayrı bir bilgi tabanı oluşturup `chunks-epson-wf-4820-tr.csv` ile doldurun. `02` ve `03` akışlarında bu tabanı seçin; `04` akışında eşlenik `full_context-epson-wf-4820-tr.txt` dosyasını kullanın. Bu, kaynak kapsamını ürün ailesiyle sınırlar. L6270 demosunda ayrı bir `ankaraofis_l6270` tabanı ve onun eşlenik dosyaları kullanılır.
-
-Bu sürümde sorudan otomatik model seçen bir filtre yoktur. Birden fazla ürün ailesini tek indekste birleştirdiğinizde yalnız prompta “doğru modeli seç” yazmak, veritabanı filtresi değildir. Langflow 1.13.3 Knowledge filtresi `source_metadata` etiketlerini kullanır; CSV’de `model` sütunu bulunması bu filtreyi kendiliğinden kurmaz. Gelişmiş örnekte her aileyi ayrı ingest adımında `metadata_json` etiketiyle yazın, ilgili filtreyi ekleyin ve dönen kaynakları kontrol edin.
-
-## 4. Sahnedeki üç hareket
-
-### Önce müşteri gibi kullanalım
-
-> “WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Baskıya devam edebilir miyim?”
-
-Cevabın yanında kaynak sayfasını açın. Sonra “Windows’ta nereden?” diye devam edin. Beklenen kaynak hedefleri ve denetlenecek koşullar [tests/questions.json](tests/questions.json) içinde.
-
-### Sonra masanın üstünü gösterelim
-
-Context ölçüm düğümünün çıktısını açın. Burada modele gerçekten verilen kaynak metni görülür. **Benzerlik skoru doğruluk yüzdesi değildir.** Yanıtın koşullarını ve sayfasını kaynak metinden kontrol edin.
-
-### Son olarak yeni konuşma açalım
-
-Yeni bir oturumda yalnız “Windows’ta nereden?” yazın. Beklenen davranış eksik bilgiyi sormaktır. Başka müşterinin önceki görüşmesini yeni oturuma taşımayın. Slack anlatımında her thread ayrı oturuma eşlenir; ortak, sabit bir session ID bütün sınıf için kullanılmaz.
-
-Doğal sahne metni [demo-senaryosu.md](docs/demo-senaryosu.md), 60 dakikalık önerilen TSX revizyonu [sunum-plani.md](docs/sunum-plani.md) içinde.
-
-## 5. “Tüm PDF” ile RAG’i neye göre karşılaştırıyoruz?
-
-Üç PDF’nin çıkarılmış ham metni, `cl100k_base` ile **415.443 token** olarak ölçüldü. ASUS’un seçili bölümünü kullanınca ham metin toplamı **406.317 token**. Kaynak başlıkları, örtüşmeler ve sohbet geçmişi bu iki sayıya dahil değil. Yeniden üretilebilir ayrıntılar [source-measurements.json](docs/source-measurements.json) içinde.
-
-Bu, “PDF hiçbir modele sığmaz” anlamına gelmez. Geniş context modelleri uzun belgeler alabilir. Ölçeceğimiz fark, her soruda gönderilen kaynak metni, bulunabilen doğru kanıt ve toplam çalışma maliyetidir.
-
-1. Aynı soru, aynı kaynak kapsamı, aynı model ve aynı üretim ayarlarını kullanın.
-2. `04` akışında tam kaynak metnini, `02` akışında gerçekten getirilen parçaları gösterin.
-3. Kaynak metni tokenını toplam API giriş tokenından ayırın. Gerçek kullanım ve süreyi Langflow Traces / sağlayıcı yanıtından kaydedin.
-4. İndeksi hazırlama maliyetini soru başına maliyetten ayrı tutun. Sabit bir “kaç kat hızlı” sonucu yazmayın.
-5. Tam metin modelin giriş sınırını aşıyorsa hata sonucunu gösterin; metni gizlice kesmeyin.
-
-Gerçek retrieval çıktısını `retrieved-context.txt` olarak kaydettikten sonra aynı kapsam için:
-
-```bash
-python scripts/measure_context.py \
-  --full data/generated/full_context-epson-wf-4820-tr.txt \
-  --retrieved retrieved-context.txt
-```
-
-Bu betik de yalnızca kaynak metni ölçer; modele istek göndermez. Birkaç sayfanın elle seçilip sayılması ile gerçek top-k araması ayrı şeylerdir.
-
-## Kontrol soruları
-
-[tests/questions.json](tests/questions.json) içinde hedefleri kaynak PDF sayfalarından kontrol edilmiş sorular var. Doğru sayfa bulunması, tüm yanıtın doğru olduğu anlamına gelmez; koşulların korunması, doğru model ve eksik kanıtta durma ayrıca değerlendirilir.
-
-Yerel hazırlama testleri:
-
-```bash
-python -m unittest discover -s tests -p 'test_*.py'
-```
-
-Canlı LLM testleri API anahtarı ve indeks gerektirir. Test sonucu dosyalarında “çalıştırılmadı” ile “başarısız” ayrıdır.
-
-## Kaynaklar ve kapsam
-
-Akışların aşamalı eğitim yaklaşımı için [AI-Weekend/LangFlow-Demos](https://github.com/AI-Weekend/LangFlow-Demos) incelendi. Bu paket Ankaraofis Store senaryosu için ayrıca yazıldı; referans repodaki atölye içeriğinin toplu kopyası değildir. Langflow bileşenleri Langflow’un kendi dağıtımından gelir; üçüncü taraf bileşenlerin lisansları kendilerinde kalır.
-
-Üretici kılavuzları cihaz kullanımını anlatır. Ankaraofis Store’un iade politikası, güncel stok veya müşterinin sipariş durumu bu belgelerde bulunmaz. Bunlar için ayrı, yetkili veri kaynakları gerekir.
+Aşamalı atölye yaklaşımı için [AI-Weekend/LangFlow-Demos](https://github.com/AI-Weekend/LangFlow-Demos) referans alındı. Bu örneğin grafikleri ve anlatımı Ankaraofis Store için hazırlandı. Depodaki `scripts/` ve `requirements-*.txt` dosyaları geliştirme araçlarıdır; katılımcı akışının parçası değildir.
 
 [l6270]: https://download4.epson.biz/sec_pubs/l6270_series/useg/tr/manual.pdf
 [wf]: https://download4.epson.biz/sec_pubs/wf-4820_series/useg/tr/manual.pdf?CNW=&EXE=&LGW=&OSV=&VER=&pageid=&tab=

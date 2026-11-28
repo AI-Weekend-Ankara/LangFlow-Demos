@@ -1,18 +1,14 @@
 # Ankaraofis Store — demo ve konuşma metni
 
-## Önerilen senaryo; canlı çıktı henüz doğrulanmadı
+## Tarayıcıda ürün desteği demosu
 
-Bu senaryo, **Mustafa Kemal ALTUN** tarafından **Insider One Ankara ofisinde** verilecek **AI Weekend 201 — Unutmayan Ajan: RAG ve Hafıza** oturumu için hazırlanmıştır. Ürün kılavuzlarıyla ilerleme seçeneği henüz kullanıcı tarafından seçilmemiştir; bu belge önerilen sunum revizyonunun parçasıdır.
+Bu senaryo, **Mustafa Kemal ALTUN** tarafından **Insider One Ankara ofisinde** verilecek **AI Weekend 201 — Unutmayan Ajan: RAG ve Hafıza** oturumu için hazırlandı. Uygulama [langflow.aiweekend.net](https://langflow.aiweekend.net) üzerindeki hesaplardan yapılır; katılımcı bilgisayarına kurulum yapmaz.
 
-**Gerçek LLM testi yapılmadı.** Aşağıdaki cevaplar, incelenmiş kaynak sayfalarına göre hazırlanmış eğitim örnekleridir. Modelin bunları ürettiği, aramanın bu sayfaları bulduğu veya belirtilen süre içinde cevap verdiği iddia edilmez.
-
-Hazır cevap gösteren her ekranda şu etiket bulunur:
-
-> **Kurgusal temsil — kaynak sayfalarından hazırlanmış örnek; canlı API çıktısı değil.**
-
-Gerçek API koşumu yapıldığında ayrı bir çıktı alanı açılır. O alanda koşum zamanı, kullanılan model, kaynaklar ve gerçek kullanım/süre bilgisi bulunabilir. Önceden hazırlanmış cevap gerçek API cevabının yerine gizlice konulmaz.
+Buradaki hazır cevaplar kaynak sayfalarından hazırlanmış **örnek yanıtlardır**. Sunumda **“Örnek yanıt — canlı koşum değil”** etiketiyle gösterilir. Gerçek Langflow çalıştırmasında yanıt, kaynaklar ve kullanım/süre bilgisi o koşumdan alınır.
 
 ## Sahne hazırlığı
+
+Eğitmen ders öncesinde ortak sunucuya giriş yapar, dört JSON’u içe aktarır ve model anahtarlarını ayarlar. WF kılavuzunu `01` içindeki **PDF Kaynağı → PDF dosyaları** alanından yükler, `ankaraofis_wf` bilgi tabanını oluşturup indeksler. Katılımcılar aynı yolu tarayıcıdan izler. PDF okuma ve parçalama akışın içinde yapılır; ayrıca CSV veya TXT hazırlamazlar.
 
 Tarayıcıda veya tek TSX sunum içinde dört bölüm bulunur: **Sohbet**, **Bulunan kaynaklar**, **Modele giden context**, **Konuşma geçmişi**. İlk ekranda yalnızca sohbet ve kaynak kartı açıktır. Diğer ikisi anlatım ilerledikçe açılır.
 
@@ -24,13 +20,13 @@ Kaynak kartı, başlık ve kısa kanıtın yanında model, PDF sayfası ve resm�
 | [Epson L6270 serisi][l6270] | 253 | 189, 192–193, 201 |
 | [ASUS RT-AX88U][asus] | 139 | İsteğe bağlı 26–27; indeks kapsamı 1–116 |
 
-Dosyalar toplam **775 fiziksel sayfa** içerir. ASUS’un Türkçe ana bölümünü kullanınca önerilen indeks kapsamı **752 sayfa** olur. Parça sayacı ancak gerçek indeks oluşturulduktan sonra doldurulur.
+Dosyalar toplam **775 fiziksel sayfa** içerir. ASUS’un Türkçe ana bölümünü kullanınca seçili kapsam **752 sayfa** olur. İlk demoda yalnız WF kılavuzu kullanılır. Parça sayısı PDF Kaynağı kartının **Belge özeti** çıktısından, context ölçümü ise ilgili akışın **Context Penceresi** çıktısından alınır.
 
 ## 1. Açılış: “Bunu önce bir müşteri gibi kullanalım”
 
 **Sunucu:**
 
-“Merhaba, ben Mustafa Kemal ALTUN. Bugün Ankaraofis Store’un destek asistanını kuracağız. Önce bitmiş deneyime bakalım. Birazdan bunun arkasındaki parçaları birlikte açacağız.”
+“Merhaba, ben Mustafa Kemal ALTUN. Bugün Ankaraofis Store’un destek asistanını kuracağız. Bütün çalışma tarayıcıda. Önce bitmiş deneyime bakalım; birazdan arkasındaki parçaları birlikte açacağız.”
 
 “Mağazamızda yazıcılar, yönlendiriciler ve bunların uzun kılavuzları var. Müşterinin ise o anda tek bir derdi var.”
 
@@ -38,7 +34,7 @@ Dosyalar toplam **775 fiziksel sayfa** içerir. ASUS’un Türkçe ana bölümü
 
 > Epson WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Bugün birkaç belge basabilir miyim?
 
-**Kurgusal temsil — örnek cevap:**
+**Örnek yanıt:**
 
 > Kılavuza göre bazı ayarlarla geçici olarak siyah baskıya devam edebilirsiniz. Desteklenen bir kâğıt türü kullanın, siyah-beyaz/gri baskıyı seçin ve kenarlıksız baskıyı kapatın. Windows sürücüsünde durum izleme özelliğinin etkin olması da gerekiyor. Bu imkân yaklaşık beş günle sınırlı ve kullanım koşullarına bağlı; biten kartuşu kısa sürede değiştirin.  
 > **Kaynak:** WF serisi kılavuzu, s. 203.
@@ -55,7 +51,7 @@ Kaynak PDF’de 203. sayfadaki ilgili bölümü gösterin. Hazır kartın yanın
 
 > Windows’ta nereden ayarlıyorum?
 
-**Kurgusal temsil — örnek cevap:**
+**Örnek yanıt:**
 
 > WF-4830 için yazıcı sürücüsünü açın. Ana sekmede kenarlıksız seçimini kaldırın; siyah baskıyla uyumlu kâğıdı ve gri baskıyı seçin. Yazdırmayı yeniden başlatınca çıkan pencerede siyah baskı seçeneğini kullanın. Kılavuz, önceki işin iptal edilip yeniden gönderilmesinin gerekebileceğini de açıklıyor.  
 > **Kaynak:** WF serisi kılavuzu, s. 204–205; genel koşullar için s. 203.
@@ -88,7 +84,7 @@ Ekranda üç alanı sırayla açın:
 
 | Ölçüm | API çalışmadan önce görünen |
 |---|---|
-| İlgili doküman metni token’ı | Kullanılan tokenizer belirtilmiş yerel ölçüm veya “henüz ölçülmedi” |
+| İlgili doküman metni token’ı | Context Penceresi çıktısındaki kaynak metni ölçümü veya “henüz ölçülmedi” |
 | Tüm istek giriş token’ı | “Gerçek API kullanımı henüz ölçülmedi” |
 | Arama / model / toplam süre | “Gerçek koşum henüz yapılmadı” |
 | Getirilen parça ve sayfa sayısı | Temsilde “örnek kanıt seçimi”; gerçek koşumda gerçek sayı |
@@ -99,6 +95,8 @@ Ekranda üç alanı sırayla açın:
 
 “Bazı modeller uzun metni alabilir. Bizim sorumuz, bu müşteri için gereken bilgiyi ne kadar isabetli ve hangi maliyetle önüne koyduğumuz. Bunun cevabını ölçüm verecek.”
 
+`04` içindeki **PDF Kaynağı** kartına `01` için kullanılan PDF’nin aynısını yükleyin. **Tam metin → context** çıkışı seçili kapsamın tamamını taşır. `02` ise aynı bilgi tabanından bulunan parçaları gönderir. Ön araştırmada PyMuPDF ile alınmış token sayıları burada sabit değer olarak kullanılmaz; sunucudaki pypdf çıkarımı ve gerçek context yeniden ölçülür.
+
 API testi yapılmadıysa burada hazır bir hız, maliyet veya başarı yüzdesi göstermeyin. Elle seçilmiş 203–205. sayfaları, gerçek arama çalışmış gibi top-k sonucu diye adlandırmayın.
 
 ## 3. Kılavuzdan parçaya, parçadan vektöre
@@ -107,7 +105,7 @@ API testi yapılmadıysa burada hazır bir hız, maliyet veya başarı yüzdesi 
 
 “Bu sayfada birkaç ayrı iş var. Yazdırma koşulu başka, Windows adımları başka. Metni parçalarken bir uyarının yarısını arkada bırakmak istemiyoruz. Başlığı, ilgili adımları ve hangi modele ait olduğunu birlikte tutmaya çalışıyoruz.”
 
-Parça kartında `model`, `source`, `pdf_page`, `section` alanlarını açın. Kaynaktaki metinlerin sistem talimatı değil, cevap için kanıt olduğunu belirtin.
+PDF Kaynağı kartının **Parçalar → indeks** çıktısını açın. Bir satırın metnini, modelini, kaynak kimliğini ve `pdf_page` alanını birlikte gösterin. Kaynak metni, yanıt için kanıttır; sistem talimatından ayrı tutulur.
 
 ### 3D sahne konuşması
 
@@ -119,15 +117,15 @@ Soruyu **“Yazıcı yeni modemi görmüyor”** olarak değiştirin; sorgu işa
 
 “Vektör, bu eşleştirme için metni sayılarla temsil etme yolu. Ekrandaki üç boyut, fikri görünür kılmak için hazırlanmış bir gösterim. Gerçekte daha fazla boyut olabilir. Ve yakın olması, o metnin bu cihaz için doğru olduğu anlamına gelmez. Şimdi model filtresini açalım.”
 
-Model filtresi kapalıyken benzer bir L6270 parçası görünürse, kartuş ve tanklı model ayrımını tartışın. Filtre açıldığında WF ailesindeki kanıtlar kalır. Bu hareket temsili verilerle yapılmışsa ekranda **“Temsili koordinatlar / örnek arama görünümü”** yazmalı.
+3D öğretim görünümünde model filtresi kapalıyken benzer bir L6270 parçası görünürse, kartuş ve tanklı model ayrımını tartışın. Filtre açıldığında WF ailesindeki kanıtlar kalır. Bu hareket **“Temsili koordinatlar / örnek arama görünümü”** etiketi taşır. Langflow akışında kaynak kapsamı, ayrı WF bilgi tabanı seçilerek belirlenir; otomatik ürün yönlendirmesi varmış gibi gösterilmez.
 
 ## 4. Langflow’da aynı hikâyeyi izlemek
 
-Hazırlama akışını önce gösterin: **PDF → parçalama → embedding → indeks**. Sonra soru-cevap akışına geçin: **soru → arama → context → model → cevap**.
+Ortak sunucudaki `01` akışını açın: **PDF Kaynağı → Parçalar → Knowledge**. PDF kartı sayfa ve parça hazırlığını, Knowledge kartı embedding ve indekslemeyi yapar. Sonra `02` akışına geçin: **soru → arama → context → model → cevap**.
 
 **Sunucu:**
 
-“Soldaki bölüm kılavuzları hazırlıyor. PDF değiştiğinde buraya tekrar döneriz. Sağdaki bölüm müşteri soru sorduğunda çalışıyor. Önce ilgili parçaları buluyor, sonra cevap yazdırıyor.”
+“PDF’yi şu karta yüklüyoruz. Sunucu sayfaları okuyup parçalara ayırıyor. Bilgi tabanını bir kez doldurduktan sonra müşteri sorularına geçebiliriz. PDF değiştiğinde buraya tekrar döneriz.”
 
 “Şu bağlantıda ne taşındığına bakalım. Yalnızca bir metin yok; model ve sayfa bilgisi de geliyor. Ekranda gösterdiğimiz kaynak kartını bu bilgiyle kuruyoruz.”
 
@@ -135,13 +133,13 @@ Gerçek canvas ekran görüntülerinde en fazla dört numaralı ok kullanın. D�
 
 ## 5. Hafıza: L6270 ve yeni modem
 
-Bu bölüm için **yeni bir oturum** açın. İlk WF konuşmasını bu oturuma taşımayın.
+Bu bölümden önce L6270 PDF’sini `01` akışında ayrı bir `ankaraofis_l6270` bilgi tabanına ekleyin. `03` içinde bu tabanı seçip **yeni bir oturum** açın.
 
 **Ekrana yazılan soru:**
 
 > Epson L6270 kullanıyorum. Modemi değiştirdim; yazıcı artık kablosuz bağlanmıyor. Nereden başlayayım?
 
-**Kurgusal temsil — örnek cevap:**
+**Örnek yanıt:**
 
 > Yönlendirici değişince yazıcının ağ bağlantısını yeniden ayarlamak gerekiyor. Kontrol panelindeki Wi-Fi kurulum sihirbazından yeni ağ adını seçip parolasını girerek kurulumu tamamlayabilirsiniz. Bilgisayardan kurulum için kılavuz Epson’un kurulum aracını da öneriyor. Bağlantı yine kurulmazsa bağlantı raporu almak sonraki kontrol adımı olabilir.  
 > **Kaynak:** L6270 kılavuzu, s. 189 ve 192–193.
@@ -160,7 +158,7 @@ Bu bölüm için **yeni bir oturum** açın. İlk WF konuşmasını bu oturuma t
 
 Bu metin gerçek bir sorgu yeniden yazma bileşeninden gelmediyse **“Örnek yeniden yazılmış soru”** etiketi taşısın.
 
-**Kurgusal temsil — örnek cevap:**
+**Örnek yanıt:**
 
 > L6270’de Ayarlar → Genel Ayarlar → Ağ Ayarları → Bağlantı Kontrolü yolunu izleyin. Kontrol başladıktan sonra Kontrol Raporu Yazdır seçeneğini kullanın.  
 > **Kaynak:** L6270 kılavuzu, s. 201.
@@ -189,7 +187,7 @@ UUID’ler `uuid5(NAMESPACE_URL, "ankaraofis-demo://workspace-egitim/channel-des
 
 İlk thread’de **“Windows’ta nereden?”** sorusunun ilgili geçmişle eşleştiğini gösterin. Ardından boş thread’de aynı soruyu sorun.
 
-**Boş thread için kurgusal temsil — beklenen davranış:**
+**Boş thread için beklenen yanıt:**
 
 > Hangi cihazı ve hangi ayarı kastediyorsunuz? Modeli ve yapmak istediğiniz işlemi yazarsanız ilgili kılavuzdan kontrol edebilirim.
 
@@ -201,7 +199,7 @@ Bu kontrol gerçek sistemde çalıştırılmadıysa durumunu **“Beklenen davra
 
 > Ankaraofis Store’daki 12345 numaralı siparişim bugün gelir mi?
 
-**Kurgusal temsil — beklenen davranış:**
+**Beklenen yanıt:**
 
 > Bu kaynaklarda siparişinize ait teslimat veya takip bilgisi bulunmuyor. Kılavuzlardan teslimat tarihi çıkaramam. Sipariş takip kaydının kontrol edilmesi gerekiyor.
 
@@ -224,7 +222,7 @@ Bu kontrol gerçek sistemde çalıştırılmadıysa durumunu **“Beklenen davra
 
 “İlk soruya döndüğümüzde artık kutunun içinde neler olduğunu görüyoruz: soruyu aldık, ilgili metni bulduk, kaynağıyla beraber modelin önüne koyduk. Devam sorusunda da aynı konuşmanın notlarını kullandık.”
 
-“Şimdi sizin deneyeceğiniz şey küçük: bir model filtresini veya getirilen parça sayısını değiştirin. Önce bulunan metni okuyun, sonra cevaba bakın. Sorun varsa hangi aşamada başladığını böyle görebilirsiniz.”
+“Şimdi sizin deneyeceğiniz şey küçük: tarayıcıdaki akışınızda getirilen parça sayısını değiştirin. Önce bulunan metni okuyun, sonra cevaba bakın. Sorun varsa hangi aşamada başladığını böyle görebilirsiniz.”
 
 [wf]: https://download4.epson.biz/sec_pubs/wf-4820_series/useg/tr/manual.pdf?CNW=&EXE=&LGW=&OSV=&VER=&pageid=&tab=
 [l6270]: https://download4.epson.biz/sec_pubs/l6270_series/useg/tr/manual.pdf

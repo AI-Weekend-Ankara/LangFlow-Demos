@@ -1083,7 +1083,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "\"\"\"A small, inspectable Langflow component for the Ankaraofis Store workshop.\"\"\"\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import IntInput, MessageTextInput, Output, StrInput\nfrom lfx.schema.message import Message\n\n\nclass AnkaraContextMeter(Component):\n    display_name = \"Context Penceresi\"\n    description = \"Modele giden kaynak metnini aynen korur; token sayısını ve okunabilir önizlemeyi gösterir.\"\n    icon = \"scan-text\"\n    name = \"AnkaraContextMeter\"\n\n    inputs = [\n        MessageTextInput(name=\"context_text\", display_name=\"Kaynak metni\", required=True),\n        StrInput(name=\"label\", display_name=\"Etiket\", value=\"RAG · seçilen parçalar\"),\n        IntInput(\n            name=\"preview_characters\", display_name=\"Önizleme karakter sınırı\",\n            value=14000, advanced=True,\n            info=\"Yalnızca ekrandaki önizlemeyi kısaltır. Modele giden context değişmez.\",\n        ),\n    ]\n    outputs = [\n        Output(display_name=\"Context → modele\", name=\"context\", method=\"build_context\", group_outputs=True),\n        Output(display_name=\"Ölçüm → ekrana\", name=\"inspection\", method=\"build_inspection\", group_outputs=True),\n    ]\n\n    def _text(self) -> str:\n        value = self.context_text\n        return value.text if isinstance(value, Message) else str(value or \"\")\n\n    def build_context(self) -> Message:\n        # The exact same string is measured and passed to the language model.\n        return Message(text=self._text())\n\n    def build_inspection(self) -> Message:\n        import tiktoken\n\n        text = self._text()\n        count = len(tiktoken.get_encoding(\"cl100k_base\").encode(text, disallowed_special=()))\n        limit = max(0, int(self.preview_characters))\n        preview = text[:limit] if limit else text\n        omitted = len(text) - len(preview)\n        truncation = (\n            f\"\\n\\n[… ekrandaki önizlemede {omitted:,} karakter kısaltıldı; modelin context'i kısaltılmadı.]\"\n            if omitted else \"\"\n        )\n        report = (\n            f\"## {self.label}\\n\\n\"\n            f\"**Kaynak metni:** {count:,} token · {len(text):,} karakter\\n\\n\"\n            \"Sayım: cl100k_base. Bu yalnızca kaynak metnidir; sistem talimatı, soru, sohbet geçmişi \"\n            \"ve cevap dahil değildir. Gerçek modelin tokenizer'ı ve faturası farklı olabilir.\\n\\n\"\n            \"### Modele verilen kaynak metni\\n\\n\"\n            f\"{preview or '(İlgili kaynak bulunamadı.)'}{truncation}\"\n        )\n        self.status = report\n        return Message(text=report)\n",
+                "value": "\"\"\"A small, inspectable Langflow component for the Ankaraofis Store workshop.\"\"\"\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.io import IntInput, MessageTextInput, Output, StrInput\nfrom lfx.schema.message import Message\n\n\nclass AnkaraContextMeter(Component):\n    display_name = \"Context Penceresi\"\n    description = \"Kaynak metnini aynen korur; karakter sayısını, hazırsa token sayısını ve önizlemeyi gösterir.\"\n    icon = \"scan-text\"\n    name = \"AnkaraContextMeter\"\n\n    inputs = [\n        MessageTextInput(name=\"context_text\", display_name=\"Kaynak metni\", required=True),\n        StrInput(name=\"label\", display_name=\"Etiket\", value=\"RAG · seçilen parçalar\"),\n        IntInput(\n            name=\"preview_characters\", display_name=\"Önizleme karakter sınırı\",\n            value=14000, advanced=True,\n            info=\"Yalnızca ekrandaki önizlemeyi kısaltır. Modele giden context değişmez.\",\n        ),\n    ]\n    outputs = [\n        Output(display_name=\"Context → modele\", name=\"context\", method=\"build_context\", group_outputs=True),\n        Output(display_name=\"Ölçüm → ekrana\", name=\"inspection\", method=\"build_inspection\", group_outputs=True),\n    ]\n\n    def _text(self) -> str:\n        value = self.context_text\n        return value.text if isinstance(value, Message) else str(value or \"\")\n\n    def build_context(self) -> Message:\n        # The exact same string is measured and passed to the language model.\n        return Message(text=self._text())\n\n    def build_inspection(self) -> Message:\n        text = self._text()\n        try:\n            # Use only an encoding already loaded by the server. get_encoding()\n            # can download tokenizer data on a cold start without a timeout;\n            # this optional measurement must never start that network request.\n            from tiktoken.registry import ENCODINGS\n\n            encoding = ENCODINGS.get(\"cl100k_base\")\n            if encoding is None:\n                raise LookupError(\"Tokenizer is not loaded in this server process\")\n            count = len(encoding.encode(text, disallowed_special=()))\n            measurement = f\"{count:,} token · {len(text):,} karakter\"\n            counting_note = \"Sayım: cl100k_base. \"\n        except (ImportError, LookupError, OSError, ValueError):\n            # Optional inspection must not make the answer flow depend on a\n            # participant installing packages or a tokenizer-cache download.\n            measurement = f\"{len(text):,} karakter · token sayımı kullanılamadı\"\n            counting_note = \"Token kullanımını model çalıştıktan sonra Traces ekranından kontrol edin. \"\n        limit = max(0, int(self.preview_characters))\n        preview = text[:limit] if limit else text\n        omitted = len(text) - len(preview)\n        truncation = (\n            f\"\\n\\n[… ekrandaki önizlemede {omitted:,} karakter kısaltıldı; modelin context'i kısaltılmadı.]\"\n            if omitted else \"\"\n        )\n        report = (\n            f\"## {self.label}\\n\\n\"\n            f\"**Kaynak metni:** {measurement}\\n\\n\"\n            f\"{counting_note}Bu yalnızca kaynak metnidir; sistem talimatı, soru, sohbet geçmişi \"\n            \"ve cevap dahil değildir. Gerçek modelin tokenizer'ı ve faturası farklı olabilir.\\n\\n\"\n            \"### Modele verilen kaynak metni\\n\\n\"\n            f\"{preview or '(İlgili kaynak bulunamadı.)'}{truncation}\"\n        )\n        self.status = report\n        return Message(text=report)\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -1165,7 +1165,7 @@
                 "_input_type": "IntInput"
               }
             },
-            "description": "Modele giden kaynak metnini aynen korur; token sayısını ve okunabilir önizlemeyi gösterir.",
+            "description": "Kaynak metnini aynen korur; karakter sayısını, hazırsa token sayısını ve önizlemeyi gösterir.",
             "icon": "scan-text",
             "base_classes": [
               "Message"
@@ -1227,7 +1227,7 @@
             "metadata": {
               "component_class_name": "AnkaraContextMeter",
               "module": "custom_components.context_penceresi",
-              "code_hash": "4c658c3e6a04",
+              "code_hash": "fa3c910f03dc",
               "dependencies": {
                 "total_dependencies": 2,
                 "dependencies": [
@@ -2516,20 +2516,20 @@
         "type": "noteNode",
         "position": {
           "x": 0,
-          "y": -310
+          "y": -380
         },
         "data": {
           "id": "note-rag-guide",
           "type": "note",
           "node": {
             "display_name": "",
-            "description": "# 02 · Müşteri sorar; asistan ilgili sayfaları açar\n\nKnowledge kartında **01 ile aynı bilgi tabanını** seç. Language Model kartında provider/model seç; anahtarını Settings → Model Providers üzerinden ekle.\n\n**Yeşil ışık kontrolü:** önce Knowledge → Inspect Output: içerik, model, fiziksel PDF sayfası. Sonra Context penceresi → Ölçüm: LLM'e tam olarak hangi metnin gittiği. En son cevap + kaynak.\n\nBu akış yalnızca mevcut soruyu kullanır; takip sorusu için 03'e geç. JSON, bilgi tabanını veya API anahtarını taşımaz. Kaynakta olmayan bilgi için asistanın ‘bulamadım’ demesini bekleriz.",
+            "description": "# 02 · Soru → ilgili parçalar → cevap\n\nBu akışı https://langflow.aiweekend.net içine yükle. **01** ile hazırladığın **ankaraofis_wf** bilgi tabanını Knowledge kartında seç. **6 · Kaynaklı cevap üret** kartında eğitmenin kullandığı sağlayıcı/modeli seç; anahtarını Langflow ayarlarında tanımla.\n\nPlayground'da: “WF-4830 kullanıyorum. Renkli mürekkep bitti ama siyah var. Baskıya devam edebilir miyim?”\n\n**Context · ne gönderildi?** çıktısı gerçekten seçilen kaynak metnini gösterir. Sayfa, model ve sürüm bilgisi parçanın üzerinde taşınır. Token sayımı sunucuda kullanılamazsa karakter sayısı gösterilir; paket kurman gerekmez. Tam istek kullanımını Traces'te incele.\n\nBu ilk akış konuşma geçmişi tutmaz. Kaynak bulunmadığında “bilmiyorum” demesi beklenir. Yakınlık bir doğruluk yüzdesi değildir.",
             "documentation": "",
             "template": {}
           }
         },
         "width": 1900,
-        "height": 250,
+        "height": 330,
         "selected": false,
         "dragging": false
       }
